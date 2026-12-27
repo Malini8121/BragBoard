@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BragBoard - Edit Shout-out</title>
+
+    <link rel="stylesheet" href="/static/css/style.css?v=6">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <main class="main-content">
+
+            <section class="welcome-card">
+
+                <h2>Edit Your Shout-out</h2>
+
+                <p>
+                    Update your appreciation message below.
+                </p>
+
+            </section>
+
+            <section>
+
+                <form
+                    action="/shoutouts/{{ shoutout.id }}/edit"
+                    method="POST"
+                >
+
+                    <label>Edit Appreciation Message</label>
+
+                    <textarea
+                        name="message"
+                        rows="5"
+                        maxlength="2000"
+                        required
+                    >{{ shoutout.message }}</textarea>
+
+                    <button type="submit">
+                        Save Changes
+                    </button>
+
+                    <a href="/dashboard#recognition">
+                        Cancel
+                    </a>
+
+                </form>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BragBoard - Admin Dashboard</title>
+
+    <link rel="stylesheet" href="/static/css/style.css?v=7">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar">
+
+            <h2>BragBoard</h2>
+
+            <nav>
+                <a href="/admin" class="active">Admin Dashboard</a>
+                <a href="/dashboard">Employee Dashboard</a>
+                <a href="#analytics">Analytics</a>
+                <a href="#employees">Employees</a>
+                <a href="#reports">Reports</a>
+                <a href="/logout">Logout</a>
+            </nav>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="dashboard-header">
+
+                <h1>Admin Dashboard</h1>
+
+                <p>Welcome, {{ user_name }}!</p>
+
+            </header>
+
+            <section class="welcome-card">
+
+                <h2>Platform Overview</h2>
+
+                <p>
+                    Monitor employee participation,
+                    appreciation activities and engagement
+                    across BragBoard.
+                </p>
+
+            </section>
+
+            <!-- Analytics -->
+
+            <section id="analytics">
+
+                <h2>Recognition Analytics</h2>
+
+                <div class="admin-stats">
+
+                    <div class="stat-card">
+                        <h3>Total Employees</h3>
+                        <p>{{ total_employees }}</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Total Shout-outs</h3>
+                        <p>{{ total_shoutouts }}</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Total Comments</h3>
+                        <p>{{ total_comments }}</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Total Reactions</h3>
+                        <p>{{ total_reactions }}</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Total Reports</h3>
+                        <p>{{ total_reports }}</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Employee Management -->
+
+            <section id="employees">
+
+                <h2>Employee Management</h2>
+
+                <div class="employee-table-container">
+
+                    <table class="employee-table">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Department</th>
+                                <th>Role</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for employee in employees %}
+
+                                <tr>
+                                    <td>{{ employee.id }}</td>
+                                    <td>{{ employee.name }}</td>
+                                    <td>{{ employee.email }}</td>
+
+                                    <td>
+                                        {{ employee.department or "Not specified" }}
+                                    </td>
+
+                                    <td>
+                                        <span class="role-label">
+                                            {{ employee.role }}
+                                        </span>
+                                    </td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- Report Management -->
+
+            <section id="reports">
+
+                <h2>Submitted Reports</h2>
+
+                {% if reports %}
+
+                    <div class="employee-table-container">
+
+                        <table class="employee-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Report ID</th>
+                                    <th>Shout-out ID</th>
+                                    <th>Posted By</th>
+                                    <th>Shout-out Message</th>
+                                    <th>Reported By</th>
+                                    <th>Reason</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                {% for report in reports %}
+
+                                    <tr>
+
+                                        <td>{{ report.id }}</td>
+
+                                        <td>{{ report.shoutout_id }}</td>
+
+                                        <td>{{ report.sender_name }}</td>
+
+                                        <td>{{ report.message }}</td>
+
+                                        <td>{{ report.reporter_name }}</td>
+
+                                        <td>{{ report.reason }}</td>
+
+                                        <td>
+                                            {{ report.created_at.strftime("%d-%m-%Y %I:%M %p") }}
+                                        </td>
+
+                                        <td>
+                                            {% if report.status == "resolved" %}
+                                                <span class="role-label">
+                                                    Resolved
+                                                </span>
+                                            {% else %}
+                                                <span class="role-label">
+                                                    Pending
+                                                </span>
+                                            {% endif %}
+                                        </td>
+
+                                        <td>
+                                            {% if report.status == "pending" %}
+
+                                                <form
+                                                    action="/admin/reports/{{ report.id }}/resolve"
+                                                    method="POST"
+                                                >
+
+                                                    <button type="submit">
+                                                        Resolve
+                                                    </button>
+
+                                                </form>
+
+                                            {% else %}
+
+                                                Resolved
+
+                                            {% endif %}
+                                        </td>
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                {% else %}
+
+                    <p>No reports have been submitted yet.</p>
+
+                {% endif %}
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>
